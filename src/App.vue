@@ -104,7 +104,8 @@ function resetFilters() {
           :active-filters-count="activeFiltersCount"
           @reset="resetFilters"
         />
-        <ResourceFeatures v-if="!activeFiltersCount" :resources="allResources" />
+        <ResourceFeatures v-if="!searchTerm.trim() && !selectedTags.length"
+          :resources="allResources" :section-id="selectedSection" />
         <p v-if="activeFiltersCount" class="result-count" role="status">
           {{ filteredSections.reduce((sum, section) => sum + section.resources.length, 0) }} resources found
         </p>
