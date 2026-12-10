@@ -108,18 +108,14 @@ button, select { cursor: pointer; }
 .tag-options label { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 6px; cursor: pointer; }
 .tag-options label:has(input:checked) { background: var(--catalog-wash); color: var(--catalog-blue); font-weight: 600; }
 .tag-options label:is(:hover, :focus-within) { background: var(--accent-light); }
+.tag-options label:has(input:focus-visible) { outline: 2px solid var(--catalog-blue); outline-offset: -2px; }
 .tag-options input {
-  appearance: none; display: grid; place-items: center; flex: none; width: 19px; height: 19px;
-  border: 1.5px solid var(--scroll-thumb); border-radius: 5px; background: var(--surface); cursor: pointer;
+  appearance: none; order: 1; display: grid; place-items: center; flex: none;
+  width: 19px; height: 19px; margin-left: auto; background: transparent; border: 0; outline: none; cursor: pointer;
 }
-.tag-options input:checked { border-color: var(--catalog-blue); background: var(--catalog-blue); }
 .tag-options input:checked::after {
-  content: ''; width: 6px; height: 10px; margin-top: -3px;
-  border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg);
-}
-@media (forced-colors: active) {
-  .tag-options input { appearance: auto; }
-  .tag-options input:checked::after { content: none; }
+  content: ''; width: 7px; height: 12px; margin-top: -3px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 @supports (appearance: base-select) {
   .select-box select, .select-box select::picker(select) { appearance: base-select; }
