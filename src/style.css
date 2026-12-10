@@ -104,7 +104,7 @@ button, select { cursor: pointer; }
 .section-nav button[aria-pressed=true] { background: var(--accent-light); color: var(--accent); font-weight: 700; }
 .section-nav button span, .section-heading span { font: 12px ui-monospace, monospace; }
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
-.search-box, .filters select { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.search-box, .filters select { background: var(--surface); border: 1px solid var(--text-muted); border-radius: 12px; }
 .search-box { display: flex; align-items: center; gap: 13px; padding-left: 16px; flex: 1 1 240px; }
 .search-box:focus-within { outline: 2px solid var(--accent); }
 .search-box input { width: 100%; min-width: 0; height: 46px; padding-right: 12px; outline: none; }

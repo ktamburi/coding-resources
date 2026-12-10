@@ -983,6 +983,23 @@
             "Vue",
             "Frontend"
           ]
+        },
+        {
+          "id": "design-good-practices",
+          "title": "Design good practices",
+          "url": "https://goodpractices.design/",
+          "description": "Guides to design systems, accessible interface components, and working in Figma.",
+          "tags": [
+            "Design",
+            "Accessibility",
+            "Frontend"
+          ],
+          "suggestedLinks": [
+            {
+              "title": "Designing better form inputs",
+              "url": "https://goodpractices.design/articles/designing-inputs"
+            }
+          ]
         }
       ]
     },

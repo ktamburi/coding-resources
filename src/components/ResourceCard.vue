@@ -16,7 +16,7 @@ defineProps<{
 
     <h3 class="text-base font-extrabold leading-tight text-[var(--text)] sm:text-lg">
       <a
-        class="inline-flex max-w-full items-start gap-1.5 outline-none hover:text-[var(--accent)] focus-visible:text-[var(--accent)]"
+        class="inline-flex max-w-full items-start gap-1.5 rounded-sm hover:text-[var(--accent)] focus-visible:text-[var(--accent)]"
         :href="resource.url"
         target="_blank"
         rel="noreferrer"
