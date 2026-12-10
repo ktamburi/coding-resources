@@ -58,8 +58,8 @@ onBeforeUnmount(() => {
           <strong v-if="selectedTags.length" class="tag-count">{{ selectedTags.length }}<span class="sr-only"> selected</span></strong>
         </summary>
         <fieldset class="tag-options">
-          <legend class="sr-only">Match all selected tags</legend>
-          <p aria-hidden="true">Match all selected tags</p>
+          <legend class="sr-only">Match any selected tag</legend>
+          <p aria-hidden="true">Match any selected tag</p>
           <label v-for="tag in tags" :key="tag">
             <input v-model="selectedTags" type="checkbox" :value="tag" />
             {{ tag }}

@@ -73,7 +73,7 @@ function matchesFilters(resource: ResourceItem) {
     .toLowerCase()
 
   return (
-    selectedTags.value.every(tag => resource.tags.includes(tag)) &&
+    (selectedTags.value.length === 0 || selectedTags.value.some(tag => resource.tags.includes(tag))) &&
     (query.length === 0 || haystack.includes(query))
   )
 }
