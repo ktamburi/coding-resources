@@ -41,40 +41,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <fieldset class="shrink-0 border-0 p-0">
-    <legend class="sr-only">Color theme</legend>
-    <div class="inline-flex overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]">
-      <label class="cursor-pointer border-r border-[var(--border)] text-xs font-bold text-[var(--text-muted)]">
-        <input
-          class="sr-only peer"
-          type="radio"
-          name="theme"
-          value="light"
-          :checked="selectedTheme === 'light'"
-          @change="applyTheme('light')"
-        />
-        <span
-          class="block px-2 py-1.5 transition hover:bg-[var(--accent-light)] hover:text-[var(--text)] peer-checked:bg-[var(--accent-light)] peer-checked:text-[var(--accent)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[-2px] peer-focus-visible:outline-[var(--accent)] sm:px-3 sm:py-2"
-        >
-          Light
-        </span>
-      </label>
-
-      <label class="cursor-pointer text-xs font-bold text-[var(--text-muted)]">
-        <input
-          class="sr-only peer"
-          type="radio"
-          name="theme"
-          value="dark"
-          :checked="selectedTheme === 'dark'"
-          @change="applyTheme('dark')"
-        />
-        <span
-          class="block px-2 py-1.5 transition hover:bg-[var(--accent-light)] hover:text-[var(--text)] peer-checked:bg-[var(--accent-light)] peer-checked:text-[var(--accent)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[-2px] peer-focus-visible:outline-[var(--accent)] sm:px-3 sm:py-2"
-        >
-          Dark
-        </span>
-      </label>
-    </div>
-  </fieldset>
+  <button
+    type="button"
+    class="theme-toggle"
+    aria-label="Dark mode"
+    :aria-pressed="selectedTheme === 'dark'"
+    :title="selectedTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+    @click="applyTheme(selectedTheme === 'dark' ? 'light' : 'dark')"
+  >
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor"
+      stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <template v-if="selectedTheme === 'dark'">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </template>
+      <path v-else d="M20 14.5A8.8 8.8 0 0 1 9.5 4a8.6 8.6 0 1 0 10.5 10.5Z" />
+    </svg>
+  </button>
 </template>

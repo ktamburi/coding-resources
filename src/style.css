@@ -15,8 +15,7 @@
   --tag-text: #51546a;
   --hero-fill: linear-gradient(115deg, #edf0ff, #e3e4fb 58%, #d7eef0);
   --card-shadow: 0 4px 14px #34356709;
-  --social-img-base: none;
-  --social-img-hover: brightness(.8);
+  --scroll-thumb: #817e9e;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -33,9 +32,27 @@ html[data-theme="dark"] {
   --tag-text: #d7dcee;
   --hero-fill: linear-gradient(115deg, #272b46, #353452 58%, #273f49);
   --card-shadow: 0 4px 14px #06091829;
-  --social-img-base: brightness(1.5);
-  --social-img-hover: brightness(1.8);
+  --scroll-thumb: #807e9c;
 }
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--bg);
+}
+@media (forced-colors: active) {
+  html { scrollbar-color: auto; }
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--card-shadow);
+}
+.theme-toggle:hover { background: var(--accent-light); }
 body {
   margin: 0;
   background: var(--bg);

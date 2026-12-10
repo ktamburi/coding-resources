@@ -36,7 +36,7 @@ const baseUrl = import.meta.env.BASE_URL
             aria-label="LinkedIn"
           >
             <img
-              class="block size-4 [filter:var(--social-img-base)] hover:[filter:var(--social-img-hover)] sm:size-[22px]"
+              class="block size-4 hover:opacity-80 sm:size-[22px]"
               :src="`${baseUrl}icons/social-linkedin.svg`"
               alt=""
               decoding="async"
@@ -50,7 +50,7 @@ const baseUrl = import.meta.env.BASE_URL
             aria-label="GitHub"
           >
             <img
-              class="block size-4 [filter:var(--social-img-base)] hover:[filter:var(--social-img-hover)] sm:size-[22px]"
+              class="block size-4 hover:opacity-80 sm:size-[22px]"
               :src="`${baseUrl}icons/social-github.svg`"
               alt=""
               decoding="async"
@@ -64,7 +64,7 @@ const baseUrl = import.meta.env.BASE_URL
             aria-label="Instagram"
           >
             <img
-              class="block size-4 [filter:var(--social-img-base)] hover:[filter:var(--social-img-hover)] sm:size-[22px]"
+              class="block size-4 hover:opacity-80 sm:size-[22px]"
               :src="`${baseUrl}icons/social-instagram.svg`"
               alt=""
               decoding="async"
