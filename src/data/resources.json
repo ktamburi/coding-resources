@@ -75,12 +75,19 @@
           "id": "react-bits",
           "title": "React Bits",
           "url": "https://reactbits.dev/",
-          "description": "React patterns, snippets, and component ideas.",
+          "description": "Animated React components, text effects, and backgrounds.",
           "tags": [
             "React",
             "JavaScript",
             "TypeScript",
-            "Frontend"
+            "Frontend",
+            "Animation"
+          ],
+          "suggestedLinks": [
+            {
+              "title": "Click Spark animation",
+              "url": "https://reactbits.dev/animations/click-spark?sparkSize=20&sparkRadius=65&sparkCount=7&extraScale=0.8"
+            }
           ]
         },
         {
@@ -923,6 +930,35 @@
             "Projects",
             "Beginner"
           ]
+        },
+        {
+          "id": "svg-viewer",
+          "title": "SVG Viewer",
+          "url": "https://www.svgviewer.dev/",
+          "description": "Preview, edit, and optimize SVG markup in the browser.",
+          "tags": [
+            "SVG",
+            "Frontend"
+          ]
+        },
+        {
+          "id": "understanding-svg-paths",
+          "title": "Understanding SVG Paths",
+          "url": "https://www.nan.fyi/svg-paths",
+          "description": "Interactive guide to drawing lines, curves, and arcs with SVG path commands.",
+          "tags": [
+            "SVG",
+            "Frontend"
+          ]
+        },
+        {
+          "id": "n8n",
+          "title": "n8n",
+          "url": "https://n8n.io/",
+          "description": "Build visual workflows that connect apps and APIs to automate tasks.",
+          "tags": [
+            "Automation"
+          ]
         }
       ]
     },
@@ -1273,6 +1309,26 @@
           "description": "Saved programming playlist from YouTube.",
           "tags": [
             "Beginner"
+          ]
+        },
+        {
+          "id": "david-bombal",
+          "title": "David Bombal",
+          "url": "https://www.youtube.com/@davidbombal",
+          "description": "Networking and cybersecurity tutorials, demonstrations, and interviews.",
+          "tags": [
+            "Networking",
+            "Cyber-Security"
+          ]
+        },
+        {
+          "id": "networkchuck",
+          "title": "NetworkChuck",
+          "url": "https://www.youtube.com/@NetworkChuck",
+          "description": "Hands-on networking, Linux, and cybersecurity projects.",
+          "tags": [
+            "Networking",
+            "Cyber-Security"
           ]
         }
       ]
