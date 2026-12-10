@@ -12,7 +12,7 @@ import { getHostname } from './utils/url'
 const catalog = resourceCatalog as ResourceCatalog
 
 const selectedSection = ref('all')
-const selectedTag = ref('all')
+const selectedTags = ref<string[]>([])
 const searchTerm = ref('')
 
 const allResources = computed(() => catalog.sections.flatMap((section) => section.resources))
@@ -53,7 +53,7 @@ const sectionOptions = computed(() =>
 const activeFiltersCount = computed(
   () =>
     Number(selectedSection.value !== 'all') +
-    Number(selectedTag.value !== 'all') +
+    selectedTags.value.length +
     Number(searchTerm.value.trim().length > 0),
 )
 
@@ -72,14 +72,14 @@ function matchesFilters(resource: ResourceItem) {
     .toLowerCase()
 
   return (
-    (selectedTag.value === 'all' || resource.tags.includes(selectedTag.value)) &&
+    selectedTags.value.every(tag => resource.tags.includes(tag)) &&
     (query.length === 0 || haystack.includes(query))
   )
 }
 
 function resetFilters() {
   selectedSection.value = 'all'
-  selectedTag.value = 'all'
+  selectedTags.value = []
   searchTerm.value = ''
 }
 </script>
@@ -97,7 +97,7 @@ function resetFilters() {
         <ResourceFilters
           v-model:selected-section="selectedSection"
           v-model:search-term="searchTerm"
-          v-model:selected-tag="selectedTag"
+          v-model:selected-tags="selectedTags"
           :sections="sectionOptions"
           :tags="allTags"
           :active-filters-count="activeFiltersCount"
