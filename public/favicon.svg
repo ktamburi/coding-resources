@@ -2,14 +2,17 @@
   <style>
     @media (prefers-color-scheme: dark) { path { stroke: #9acee9; } }
     svg:target path { stroke: #336c8b; }
+    #header:target path { stroke-width: 5; }
     path:target { stroke: #9acee9; }
   </style>
-  <path id="dark"
-    fill="none"
-    stroke="#336c8b"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    stroke-width="8"
-    d="M17 20 5 32l12 12m30-24 12 12-12 12M37 17 27 47"
-  />
+  <g id="header">
+    <path id="dark"
+      fill="none"
+      stroke="#336c8b"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="8"
+      d="M17 20 5 32l12 12m30-24 12 12-12 12M37 17 27 47"
+    />
+  </g>
 </svg>

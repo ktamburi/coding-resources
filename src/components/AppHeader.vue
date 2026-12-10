@@ -8,7 +8,7 @@ defineProps<{ resources: number; sections: number }>()
 
 <template>
   <header class="masthead">
-    <img :src="baseUrl + 'favicon.svg'" alt="" width="34" height="34" />
+    <img :src="baseUrl + 'favicon.svg#header'" alt="" width="40" height="40" />
     <h1>Coding <em>Resources</em></h1>
     <p class="masthead-meta">{{ resources }} resources · {{ sections }} sections</p>
     <ThemeSwitch />
