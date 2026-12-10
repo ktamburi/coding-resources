@@ -23,10 +23,16 @@ function readStoredTheme(): Theme {
   return systemTheme()
 }
 
-function applyTheme(theme: Theme) {
+function displayTheme(theme: Theme) {
   selectedTheme.value = theme
   document.documentElement.setAttribute('data-theme', theme)
 
+  const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
+  if (icon) icon.href = `${import.meta.env.BASE_URL}favicon.svg#${theme}`
+}
+
+function applyTheme(theme: Theme) {
+  displayTheme(theme)
   try {
     localStorage.setItem(storageKey, theme)
   } catch {
@@ -35,8 +41,7 @@ function applyTheme(theme: Theme) {
 }
 
 onMounted(() => {
-  selectedTheme.value = readStoredTheme()
-  document.documentElement.setAttribute('data-theme', selectedTheme.value)
+  displayTheme(readStoredTheme())
 })
 </script>
 
