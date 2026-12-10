@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import AppHeader from './components/AppHeader.vue'
+import ResourceFeatures from './components/ResourceFeatures.vue'
 import ResourceFilters from './components/ResourceFilters.vue'
 import ResourceSection from './components/ResourceSection.vue'
 import SectionSidebar from './components/SectionSidebar.vue'
@@ -103,6 +104,7 @@ function resetFilters() {
           :active-filters-count="activeFiltersCount"
           @reset="resetFilters"
         />
+        <ResourceFeatures v-if="!activeFiltersCount" :resources="allResources" />
         <p v-if="activeFiltersCount" class="result-count" role="status">
           {{ filteredSections.reduce((sum, section) => sum + section.resources.length, 0) }} resources found
         </p>
@@ -110,7 +112,7 @@ function resetFilters() {
           <h2>No matching resources</h2>
           <button class="clear-button" @click="resetFilters">Clear filters</button>
         </div>
-        <ResourceSection v-for="section in filteredSections" :key="section.id" :section="section" />
+        <ResourceSection v-for="section in filteredSections" :key="section.id" :section="section" :preview="!activeFiltersCount" />
       </section>
     </main>
     <SiteFooter />
