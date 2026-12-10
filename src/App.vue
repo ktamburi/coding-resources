@@ -85,36 +85,34 @@ function resetFilters() {
 </script>
 
 <template>
-  <div class="flex h-screen flex-col overflow-hidden">
-    <div class="flex min-h-0 w-full flex-1 flex-col px-2 py-2 sm:px-4 sm:py-5">
-      <AppHeader />
-
-      <main class="grid min-h-0 flex-1 gap-3 pt-3 sm:gap-6 sm:pt-5 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <SectionSidebar
+  <div class="page-frame">
+    <AppHeader :resources="totalResources" :sections="catalog.sections.length" />
+    <main class="catalog-layout">
+      <SectionSidebar
+        v-model:selected-section="selectedSection"
+        :sections="sectionOptions"
+        :total-resources="totalResources"
+      />
+      <section class="min-w-0" aria-label="Resource catalog">
+        <ResourceFilters
           v-model:selected-section="selectedSection"
+          v-model:search-term="searchTerm"
+          v-model:selected-tag="selectedTag"
           :sections="sectionOptions"
-          :total-resources="totalResources"
+          :tags="allTags"
+          :active-filters-count="activeFiltersCount"
+          @reset="resetFilters"
         />
-
-        <section class="flex min-h-0 min-w-0 flex-col">
-          <ResourceFilters
-            v-model:selected-section="selectedSection"
-            v-model:search-term="searchTerm"
-            v-model:selected-tag="selectedTag"
-            :sections="sectionOptions"
-            :total-resources="totalResources"
-            :tags="allTags"
-            :active-filters-count="activeFiltersCount"
-            @reset="resetFilters"
-          />
-
-          <div class="no-scrollbar min-h-0 flex-1 overflow-y-auto">
-            <ResourceSection v-for="section in filteredSections" :key="section.id" :section="section" />
-          </div>
-        </section>
-      </main>
-    </div>
-
+        <p v-if="activeFiltersCount" class="result-count" role="status">
+          {{ filteredSections.reduce((sum, section) => sum + section.resources.length, 0) }} resources found
+        </p>
+        <div v-if="!filteredSections.length" class="empty-state">
+          <h2>No matching resources</h2>
+          <button class="clear-button" @click="resetFilters">Clear filters</button>
+        </div>
+        <ResourceSection v-for="section in filteredSections" :key="section.id" :section="section" />
+      </section>
+    </main>
     <SiteFooter />
   </div>
 </template>

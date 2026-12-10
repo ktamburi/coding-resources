@@ -8,10 +8,11 @@ defineProps<{
 </script>
 
 <template>
-  <article
-    class="grid min-h-40 grid-rows-[auto_auto_1fr_auto] gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow)] sm:min-h-56 sm:gap-3 sm:p-4"
-  >
-    <span class="truncate text-xs text-[var(--text-muted)] sm:text-sm">{{ getHostname(resource.url) }}</span>
+  <article class="resource-card">
+    <div class="card-source">
+      <span class="site-mark" aria-hidden="true">{{ resource.title.slice(0, 1) }}</span>
+      <span class="truncate">{{ getHostname(resource.url) }}</span>
+    </div>
 
     <h3 class="text-base font-extrabold leading-tight text-[var(--text)] sm:text-lg">
       <a
