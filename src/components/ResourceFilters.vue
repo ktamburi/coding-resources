@@ -10,19 +10,31 @@ const emit = defineEmits<{ reset: [] }>()
 
 <template>
   <div class="filters" role="search" aria-label="Filter resources">
-    <label class="search-box">
-      <span class="magnifier" aria-hidden="true"></span>
-      <span class="sr-only">Search resources</span>
-      <input v-model="searchTerm" type="search" placeholder="Search resources, topics, or sites" />
+    <label class="filter-field search-field">
+      <span>Search resources</span>
+      <span class="search-box">
+        <span class="magnifier" aria-hidden="true"></span>
+        <input v-model="searchTerm" type="search" placeholder="Name, topic, or website" />
+      </span>
     </label>
-    <select v-model="selectedSection" class="lg:hidden" aria-label="Section">
-      <option value="all">All sections</option>
-      <option v-for="section in sections" :key="section.id" :value="section.id">{{ section.title }}</option>
-    </select>
-    <select v-model="selectedTag" aria-label="Tag">
-      <option value="all">All tags</option>
-      <option v-for="tag in tags" :key="tag" :value="tag">{{ tag }}</option>
-    </select>
+    <label class="filter-field section-filter">
+      <span>Section</span>
+      <span class="select-box">
+        <select v-model="selectedSection" aria-label="Section">
+          <option value="all">All sections</option>
+          <option v-for="section in sections" :key="section.id" :value="section.id">{{ section.title }}</option>
+        </select>
+      </span>
+    </label>
+    <label class="filter-field">
+      <span>Tag</span>
+      <span class="select-box">
+        <select v-model="selectedTag" aria-label="Tag">
+          <option value="all">All tags</option>
+          <option v-for="tag in tags" :key="tag" :value="tag">{{ tag }}</option>
+        </select>
+      </span>
+    </label>
     <button v-if="activeFiltersCount" class="clear-button" @click="emit('reset')">Clear filters</button>
   </div>
 </template>
