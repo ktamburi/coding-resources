@@ -5,10 +5,9 @@ const baseUrl = import.meta.env.BASE_URL
 
 <template>
   <footer class="catalog-footer">
-    <a class="portfolio-mark" href="https://klaudiatamburi.web.app/" target="_blank" rel="noopener noreferrer" aria-label="Klaudia Tamburi’s portfolio">KT</a>
     <div class="footer-credit">
-      <p>© {{ year }} Klaudia Tamburi</p>
-      <p>A personal collection of learning resources. Rights belong to their respective authors.</p>
+      <p>© {{ year }} <a href="https://klaudiatamburi.web.app/" target="_blank" rel="noopener noreferrer" aria-label="Klaudia Tamburi’s portfolio">Klaudia Tamburi</a></p>
+      <p>Resources belong to their authors.</p>
     </div>
     <nav class="footer-socials" aria-label="Social links">
       <a
@@ -19,7 +18,7 @@ const baseUrl = import.meta.env.BASE_URL
         aria-label="LinkedIn"
       >
         <img
-          class="block size-4 hover:opacity-80 sm:size-[22px]"
+          class="block size-5"
           :src="`${baseUrl}icons/social-linkedin.svg`"
           alt=""
           decoding="async"
@@ -33,7 +32,7 @@ const baseUrl = import.meta.env.BASE_URL
         aria-label="GitHub"
       >
         <img
-          class="block size-4 hover:opacity-80 sm:size-[22px]"
+          class="block size-5"
           :src="`${baseUrl}icons/social-github.svg`"
           alt=""
           decoding="async"
@@ -47,7 +46,7 @@ const baseUrl = import.meta.env.BASE_URL
         aria-label="Instagram"
       >
         <img
-          class="block size-4 hover:opacity-80 sm:size-[22px]"
+          class="block size-5"
           :src="`${baseUrl}icons/social-instagram.svg`"
           alt=""
           decoding="async"
