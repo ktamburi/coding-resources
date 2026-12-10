@@ -959,6 +959,17 @@
           "tags": [
             "Automation"
           ]
+        },
+        {
+          "id": "three-js",
+          "title": "Three.js",
+          "url": "https://threejs.org/",
+          "description": "JavaScript library for building and rendering interactive 3D scenes in the browser.",
+          "tags": [
+            "JavaScript",
+            "3D",
+            "Frontend"
+          ]
         }
       ]
     },
