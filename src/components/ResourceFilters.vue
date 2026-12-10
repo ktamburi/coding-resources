@@ -36,14 +36,14 @@ onBeforeUnmount(() => {
 <template>
   <div class="filters" role="search" aria-label="Filter resources">
     <label class="filter-field search-field">
-      <span>Search resources</span>
+      <span class="sr-only">Search resources</span>
       <span class="search-box">
         <span class="magnifier" aria-hidden="true"></span>
-        <input v-model="searchTerm" type="search" placeholder="Name, topic, or website" />
+        <input v-model="searchTerm" type="search" placeholder="Search by name, topic, or website" />
       </span>
     </label>
     <label class="filter-field section-filter">
-      <span>Section</span>
+      <span class="sr-only">Section</span>
       <span class="select-box">
         <select v-model="selectedSection" aria-label="Section">
           <option value="all">All sections</option>
@@ -51,11 +51,11 @@ onBeforeUnmount(() => {
         </select>
       </span>
     </label>
-    <div class="filter-field">
-      <span id="tag-label">Tags</span>
+    <div class="tag-filter">
       <details ref="tagPicker" class="tag-picker" @keydown.esc="dismissTags">
-        <summary class="select-box" aria-labelledby="tag-label tag-summary">
-          <span id="tag-summary">{{ selectedTags.length > 1 ? selectedTags.length + ' selected' : selectedTags[0] || 'All tags' }}</span>
+        <summary class="select-box">
+          <span>Tags</span>
+          <strong v-if="selectedTags.length" class="tag-count">{{ selectedTags.length }}<span class="sr-only"> selected</span></strong>
         </summary>
         <fieldset class="tag-options">
           <legend class="sr-only">Match all selected tags</legend>
