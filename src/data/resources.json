@@ -970,6 +970,19 @@
             "3D",
             "Frontend"
           ]
+        },
+        {
+          "id": "motion",
+          "title": "Motion",
+          "url": "https://motion.dev/",
+          "description": "Animation library formerly known as Framer Motion. Explore layout transitions, gestures, and scroll effects in JavaScript, React, and Vue.",
+          "tags": [
+            "Animation",
+            "JavaScript",
+            "React",
+            "Vue",
+            "Frontend"
+          ]
         }
       ]
     },
