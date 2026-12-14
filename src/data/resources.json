@@ -921,6 +921,17 @@
           ]
         },
         {
+          "id": "usersearch",
+          "title": "UserSearch",
+          "url": "https://usersearch.com/",
+          "description": "Username, email and phone research with public and premium data in one platform. Some username searches need no account; full access requires an account, and premium data is paid.",
+          "tags": [
+            "Cyber-Security",
+            "OSINT",
+            "Research"
+          ]
+        },
+        {
           "id": "tech-with-tim",
           "title": "Tech With Tim",
           "url": "https://www.techwithtim.net/",
